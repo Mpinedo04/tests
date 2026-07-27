@@ -23,7 +23,7 @@ export default function QuizApp() {
 
   const questions = useMemo(() => buildTest(topic, testNumber), [topic, testNumber]);
   const current = questions[questionIndex];
-  const score = answers.reduce(
+  const score = answers.reduce<number>(
     (total, answer, index) => total + (answer === questions[index]?.correct ? 1 : 0),
     0,
   );
