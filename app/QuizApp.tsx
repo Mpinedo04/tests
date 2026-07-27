@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { buildTest, topics, type Topic } from "./content";
+import { buildTest, studyGuides, topics, type Topic } from "./content";
 
-type Screen = "home" | "quiz" | "results";
+type Screen = "home" | "study" | "quiz" | "results";
 type SavedProgress = Record<string, { score: number; completedAt: string }>;
 const progressKey = "obra-segura-progress-v1";
 
@@ -83,6 +83,17 @@ export default function QuizApp() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function openStudy(topicId?: number) {
+    setScreen("study");
+    window.setTimeout(() => {
+      if (topicId) {
+        document.getElementById(`resumen-${topicId}`)?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, 0);
+  }
+
   if (screen === "home") {
     return (
       <main>
@@ -91,7 +102,10 @@ export default function QuizApp() {
             <a className="brand" href="#inicio" aria-label="Obra Segura, inicio">
               <span className="brand-mark"><span /></span><span>OBRA SEGURA</span>
             </a>
-            <a className="manual-pill" href="#temas">8 temas · 40 tests</a>
+            <div className="topbar-actions">
+              <button className="guide-nav-button" onClick={() => openStudy()}>Guía de estudio</button>
+              <a className="manual-pill" href="#temas">8 temas · 40 tests</a>
+            </div>
           </nav>
 
           <div className="hero-grid" id="inicio">
@@ -102,7 +116,10 @@ export default function QuizApp() {
                 Practica el manual de Seguridad y Salud en obras de construcción
                 con 5 tests por unidad y corrección explicada.
               </p>
-              <a className="primary-link" href="#temas">Elegir un tema <Arrow /></a>
+              <div className="hero-actions">
+                <a className="primary-link" href="#temas">Elegir un tema <Arrow /></a>
+                <button className="study-link" onClick={() => openStudy()}>Leer resumen completo <span>↗</span></button>
+              </div>
             </div>
             <div className="hero-visual" aria-label="Resumen del banco de preguntas">
               <div className="measure-line top" />
@@ -147,22 +164,25 @@ export default function QuizApp() {
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
                   </div>
-                  <div className="test-picker" aria-label={`Tests de ${item.title}`}>
-                    {Array.from({ length: 5 }).map((_, index) => {
-                      const key = `${item.id}-${index + 1}`;
-                      const result = progress[key];
-                      return (
-                        <button
-                          key={key}
-                          onClick={() => startTest(item, index + 1)}
-                          aria-label={`Empezar test ${index + 1} de ${item.title}${result ? `, resultado ${result.score} de 15` : ""}`}
-                          title={result ? `Resultado: ${result.score}/15` : `Empezar test ${index + 1}`}
-                          className={result ? "done" : ""}
-                        >
-                          {result ? <Mark /> : index + 1}
-                        </button>
-                      );
-                    })}
+                  <div className="topic-tests">
+                    <button className="summary-button" onClick={() => openStudy(item.id)}>Resumen</button>
+                    <div className="test-picker" aria-label={`Tests de ${item.title}`}>
+                      {Array.from({ length: 5 }).map((_, index) => {
+                        const key = `${item.id}-${index + 1}`;
+                        const result = progress[key];
+                        return (
+                          <button
+                            key={key}
+                            onClick={() => startTest(item, index + 1)}
+                            aria-label={`Empezar test ${index + 1} de ${item.title}${result ? `, resultado ${result.score} de 15` : ""}`}
+                            title={result ? `Resultado: ${result.score}/15` : `Empezar test ${index + 1}`}
+                            className={result ? "done" : ""}
+                          >
+                            {result ? <Mark /> : index + 1}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                   <div className="topic-progress">
                     <span>{topicDone}/5</span>
@@ -178,6 +198,98 @@ export default function QuizApp() {
           <span>OBRA SEGURA</span>
           <p>Contenido de práctica basado en las 8 unidades del manual aportado.</p>
           <a href="#inicio">Volver arriba ↑</a>
+        </footer>
+      </main>
+    );
+  }
+
+  if (screen === "study") {
+    return (
+      <main className="study-shell">
+        <header className="quiz-header">
+          <button className="brand button-brand" onClick={goHome}>
+            <span className="brand-mark"><span /></span><span>OBRA SEGURA</span>
+          </button>
+          <span>GUÍA DE ESTUDIO · 8 UNIDADES</span>
+        </header>
+
+        <section className="study-hero">
+          <div>
+            <p className="eyebrow"><span /> RESUMEN DEL MANUAL</p>
+            <h1>Lo esencial de<br /><em>cada tema.</em></h1>
+          </div>
+          <div className="study-intro">
+            <p>
+              Repasa las ideas que debes dominar antes de hacer los tests.
+              Los resúmenes siguen la estructura de las ocho unidades del manual.
+            </p>
+            <button className="primary-button" onClick={() => startTest(topics[0], 1)}>
+              Empezar a practicar <Arrow />
+            </button>
+          </div>
+        </section>
+
+        <nav className="study-index" aria-label="Índice de la guía">
+          {topics.map((item) => (
+            <a key={item.id} href={`#resumen-${item.id}`}>
+              <span>{String(item.id).padStart(2, "0")}</span>
+              <strong>{item.short}</strong>
+            </a>
+          ))}
+        </nav>
+
+        <section className="study-content">
+          {studyGuides.map((guide) => {
+            const item = topics[guide.topicId - 1];
+            return (
+              <article className="study-topic" id={`resumen-${item.id}`} key={item.id}>
+                <div className="study-topic-number">
+                  <span>{item.short}</span>
+                  <strong>{String(item.id).padStart(2, "0")}</strong>
+                </div>
+                <div className="study-topic-body">
+                  <p className="study-label">UNIDAD DIDÁCTICA {item.id}</p>
+                  <h2>{item.title}</h2>
+                  <p className="study-overview">{guide.overview}</p>
+
+                  <div className="study-grid">
+                    <div>
+                      <h3>Puntos clave</h3>
+                      <ol>
+                        {guide.keyPoints.map((point, index) => (
+                          <li key={point}><span>{String(index + 1).padStart(2, "0")}</span><p>{point}</p></li>
+                        ))}
+                      </ol>
+                    </div>
+                    <aside>
+                      <p>RECUERDA</p>
+                      <strong>{guide.remember}</strong>
+                      <div className="concept-tags">
+                        {item.facts.slice(0, 6).map((fact) => <span key={fact.term}>{fact.term}</span>)}
+                      </div>
+                    </aside>
+                  </div>
+
+                  <div className="study-practice">
+                    <span>Practicar esta unidad</span>
+                    <div>
+                      {Array.from({ length: 5 }).map((_, index) => (
+                        <button key={index} onClick={() => startTest(item, index + 1)}>
+                          Test {index + 1} <Arrow />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        <footer>
+          <span>OBRA SEGURA</span>
+          <p>Resumen de estudio basado en el manual aportado.</p>
+          <button onClick={goHome}>Volver a los tests →</button>
         </footer>
       </main>
     );

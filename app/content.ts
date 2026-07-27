@@ -1,6 +1,12 @@
 export type Fact = { term: string; definition: string };
 export type Topic = { id: number; short: string; title: string; description: string; facts: Fact[] };
 export type Question = { id: string; prompt: string; options: string[]; correct: number; explanation: string; concept: string };
+export type StudyGuide = {
+  topicId: number;
+  overview: string;
+  keyPoints: string[];
+  remember: string;
+};
 
 export const topics: Topic[] = [
   {
@@ -210,6 +216,110 @@ export const topics: Topic[] = [
       { term: "Local de primeros auxilios", definition: "Es obligatorio, al menos, cuando la obra supera 50 trabajadores o sus circunstancias lo exigen." },
       { term: "Emergencia general", definition: "Situación que requiere todos los medios de la obra y ayuda exterior, pudiendo exigir evacuación total." },
     ],
+  },
+];
+
+export const studyGuides: StudyGuide[] = [
+  {
+    topicId: 1,
+    overview: "El trabajo puede favorecer el bienestar y el desarrollo personal, pero unas condiciones inadecuadas pueden originar riesgos y daños. La prevención consiste en anticiparse, identificar los factores de riesgo y actuar para eliminarlos o reducirlos.",
+    keyPoints: [
+      "Un factor de riesgo es una condición de trabajo no controlada capaz de producir un daño.",
+      "Los daños laborales incluyen accidentes, enfermedades profesionales y patologías ergonómicas o psicosociales.",
+      "Los incidentes y accidentes blancos también deben investigarse porque revelan situaciones peligrosas.",
+      "La Seguridad en el Trabajo previene accidentes y la Higiene Industrial controla agentes físicos, químicos y biológicos.",
+      "La Ergonomía, la Psicosociología y la Medicina del Trabajo completan las disciplinas preventivas.",
+    ],
+    remember: "Prevenir es observar las condiciones de trabajo y actuar antes de que el riesgo se convierta en daño.",
+  },
+  {
+    topicId: 2,
+    overview: "El marco preventivo español se apoya principalmente en la Ley 31/1995, sus reglamentos y otras normas técnicas. La empresa debe integrar la prevención en toda su organización y garantizar una protección eficaz, mientras las personas trabajadoras deben cumplir las medidas establecidas.",
+    keyPoints: [
+      "La prioridad de la acción preventiva es evitar los riesgos; los que no puedan evitarse deben evaluarse.",
+      "El plan de prevención integra responsabilidades, procesos, procedimientos, modalidad preventiva y recursos.",
+      "La evaluación de riesgos y la planificación de la actividad preventiva son los instrumentos esenciales del plan.",
+      "La empresa debe informar, formar, proporcionar medios adecuados y organizar las emergencias y la vigilancia de la salud.",
+      "En construcción destacan el Reglamento de los Servicios de Prevención y el Real Decreto 1627/1997.",
+    ],
+    remember: "La protección de la seguridad y la salud es un deber empresarial, pero la prevención necesita la participación de toda la plantilla.",
+  },
+  {
+    topicId: 3,
+    overview: "Esta unidad estudia los riesgos derivados de las condiciones materiales de la obra: lugares de trabajo, orden y limpieza, equipos, maquinaria, herramientas, instalaciones eléctricas y almacenamiento de combustibles.",
+    keyPoints: [
+      "Los desniveles requieren protecciones colectivas como barandillas o redes; la caída de objetos se controla con rodapiés y marquesinas.",
+      "Las zonas de paso deben permanecer acondicionadas, despejadas y separadas de acopios y equipos.",
+      "Las máquinas se utilizan conforme al fabricante, con sus protectores y por personal autorizado y formado.",
+      "Las rutas de peatones deben separarse de las zonas de circulación y operación de vehículos y maquinaria.",
+      "Un equipo defectuoso se retira del uso hasta su reparación o sustitución.",
+      "Las instalaciones eléctricas se revisan y los combustibles se almacenan en zonas señalizadas, alejadas de focos de ignición y con extinción adecuada.",
+    ],
+    remember: "Orden, separación de circulaciones, mantenimiento y protección colectiva son las bases para controlar los riesgos materiales.",
+  },
+  {
+    topicId: 4,
+    overview: "Los riesgos ambientales proceden de agentes físicos, químicos y biológicos. También influyen la carga física y mental, las posturas, la manipulación de cargas y la forma en que se organiza y se desarrolla socialmente el trabajo.",
+    keyPoints: [
+      "Frente a ruido, vibraciones, radiaciones o temperaturas extremas se actúa sobre la fuente, se limita la exposición y se mantiene el equipo.",
+      "Los agentes químicos deben sustituirse cuando sea posible, almacenarse según su compatibilidad y manipularse siguiendo la ficha de seguridad.",
+      "La ventilación, la extracción localizada y los métodos húmedos ayudan a reducir contaminantes como el polvo.",
+      "Las medidas higiénicas y, cuando proceda, la vacunación ayudan a controlar los agentes biológicos.",
+      "Para mover cargas se priorizan ayudas mecánicas; al levantar, se flexionan las rodillas, se mantiene la espalda recta y la carga cerca del cuerpo.",
+      "Una buena organización adapta ritmo y exigencias, favorece autonomía y participación y prevé canales para resolver conflictos.",
+    ],
+    remember: "Primero se actúa sobre la fuente y la organización; los equipos de protección individual son una medida complementaria.",
+  },
+  {
+    topicId: 5,
+    overview: "La evaluación de riesgos permite valorar la importancia de los riesgos no evitados y decidir las medidas necesarias. La unidad también aborda protecciones, señalización, emergencias, evacuación y vigilancia de la salud.",
+    keyPoints: [
+      "El nivel básico puede realizar evaluaciones elementales por apreciación directa, sin cálculos, ensayos ni análisis complejos.",
+      "La secuencia elemental es identificar el riesgo, comprobar si está controlado y establecer medidas sencillas cuando proceda.",
+      "La protección colectiva tiene prioridad sobre el EPI, que protege únicamente a quien lo utiliza.",
+      "Las señales de advertencia son triangulares y amarillas; las de prohibición y obligación son redondas; salvamento es verde e incendios, rojo.",
+      "La evacuación debe ser organizada y conducir a un lugar seguro; un conato puede controlarse con medios propios de la zona.",
+      "La vigilancia de la salud es complementaria al resto de disciplinas y los reconocimientos son normalmente voluntarios, salvo excepciones legales.",
+    ],
+    remember: "Si una situación supera las competencias del nivel básico, hay que comunicarla y colaborar con personal preventivo cualificado.",
+  },
+  {
+    topicId: 6,
+    overview: "La prevención en obra se gestiona mediante documentos, responsabilidades, coordinación y control diario. Cada agente del proceso constructivo tiene obligaciones específicas y debe quedar constancia del cumplimiento preventivo.",
+    keyPoints: [
+      "En obras con proyecto, el promotor hace elaborar el estudio de seguridad y cada contratista prepara su plan de seguridad y salud.",
+      "En obras sin proyecto se aplican la evaluación de riesgos y la planificación preventiva de las empresas intervinientes.",
+      "El recurso preventivo vigila las actividades que requieren su presencia y permanece mientras duren.",
+      "El recurso preventivo necesita al menos formación de nivel básico, además de conocimientos y experiencia adecuados a la actividad.",
+      "El libro de subcontratación registra cronológicamente las subcontrataciones y debe mantenerse disponible y actualizado.",
+      "Investigar accidentes, incidentes y accidentes blancos permite detectar causas e implantar medidas correctoras.",
+    ],
+    remember: "Las cuatro rutinas básicas son protegerse, comprobar la protección de los compañeros, observar el tajo y comunicar los riesgos.",
+  },
+  {
+    topicId: 7,
+    overview: "La participación de las personas trabajadoras se canaliza mediante sus representantes. Los delegados de prevención y el Comité de Seguridad y Salud son las figuras especializadas, apoyadas por organismos públicos y entidades del sector.",
+    keyPoints: [
+      "El número de delegados de prevención depende del tamaño de la plantilla.",
+      "El Comité de Seguridad y Salud es un órgano paritario y colegiado de consulta periódica.",
+      "La Inspección de Trabajo vigila el cumplimiento y el INSST actúa como organismo científico-técnico estatal.",
+      "La CNSST permite la participación institucional y los organismos autonómicos desarrollan funciones técnicas en su territorio.",
+      "Las mutuas y la Fundación Laboral de la Construcción son entidades privadas sin ánimo de lucro vinculadas a la seguridad y salud.",
+    ],
+    remember: "La prevención funciona mejor cuando las decisiones se consultan y empresa, plantilla y administraciones cooperan.",
+  },
+  {
+    topicId: 8,
+    overview: "Los primeros auxilios son actuaciones de emergencia realizadas en el lugar del accidente para estabilizar a la persona y evitar que sus lesiones se agraven hasta que llegue la asistencia especializada.",
+    keyPoints: [
+      "La empresa debe designar personal, proporcionar formación y material y coordinarse con los servicios externos.",
+      "La conducta PAS se sigue siempre en este orden: Proteger, Activar o Avisar y Socorrer.",
+      "La evaluación primaria comprueba consciencia y respiración; si es necesario se inicia la RCP.",
+      "Después se realiza la evaluación secundaria para localizar hemorragias, fracturas y otras lesiones por prioridad.",
+      "No se mueve innecesariamente a la víctima: el traslado es la última etapa y debe hacerse con medios adecuados.",
+      "Toda obra debe disponer al menos de botiquín; el local de primeros auxilios se exige al superar 50 trabajadores o cuando las circunstancias lo requieran.",
+    ],
+    remember: "Antes de ayudar, protege la zona. Después avisa con información clara y socorre sin exceder tus conocimientos.",
   },
 ];
 
