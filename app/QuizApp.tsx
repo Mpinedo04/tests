@@ -5,10 +5,35 @@ import { buildTest, studyGuides, topics, type Topic } from "./content";
 
 type Screen = "home" | "study" | "quiz" | "results";
 type SavedProgress = Record<string, { score: number; completedAt: string }>;
+type AppHistoryState = {
+  app: "obra-segura";
+  screen: Screen;
+  topicId?: number;
+  testNumber?: number;
+  questionIndex?: number;
+  selected?: number | null;
+  checked?: boolean;
+  answers?: (number | null)[];
+};
+
 const progressKey = "obra-segura-progress-v1";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
 const Mark = () => <span aria-hidden="true">✓</span>;
+
+function isAppHistoryState(value: unknown): value is AppHistoryState {
+  if (!value || typeof value !== "object") return false;
+  const state = value as Partial<AppHistoryState>;
+  return state.app === "obra-segura"
+    && ["home", "study", "quiz", "results"].includes(state.screen ?? "");
+}
+
+function historyUrl(state: AppHistoryState) {
+  if (state.screen === "study") return "#guia";
+  if (state.screen === "quiz") return `#test-${state.topicId}-${state.testNumber}`;
+  if (state.screen === "results") return `#resultado-${state.topicId}-${state.testNumber}`;
+  return "#inicio";
+}
 
 export default function QuizApp() {
   const [screen, setScreen] = useState<Screen>("home");
@@ -36,32 +61,96 @@ export default function QuizApp() {
     setHydrated(true);
   }, []);
 
+  useEffect(() => {
+    const restore = (nextState: AppHistoryState) => {
+      const restoredTopic = topics.find((item) => item.id === nextState.topicId);
+      if (restoredTopic) setTopic(restoredTopic);
+      if (typeof nextState.testNumber === "number") setTestNumber(nextState.testNumber);
+      if (typeof nextState.questionIndex === "number") setQuestionIndex(nextState.questionIndex);
+      if ("selected" in nextState) setSelected(nextState.selected ?? null);
+      if (typeof nextState.checked === "boolean") setChecked(nextState.checked);
+      if (nextState.answers?.length === 15) setAnswers(nextState.answers);
+      setScreen(nextState.screen);
+    };
+
+    const currentState = window.history.state;
+    if (isAppHistoryState(currentState)) {
+      restore(currentState);
+    } else {
+      window.history.replaceState(
+        { app: "obra-segura", screen: "home" } satisfies AppHistoryState,
+        "",
+        window.location.hash || "#inicio",
+      );
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      if (isAppHistoryState(event.state)) restore(event.state);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  function pushHistory(nextState: AppHistoryState) {
+    window.history.pushState(nextState, "", historyUrl(nextState));
+  }
+
+  function replaceQuizHistory(patch: Partial<AppHistoryState>) {
+    const currentState = window.history.state;
+    if (!isAppHistoryState(currentState) || currentState.screen !== "quiz") return;
+    const nextState = { ...currentState, ...patch } as AppHistoryState;
+    window.history.replaceState(nextState, "", historyUrl(nextState));
+  }
+
   function startTest(nextTopic: Topic, nextTest: number) {
+    const nextAnswers = Array<number | null>(15).fill(null);
     setTopic(nextTopic);
     setTestNumber(nextTest);
     setQuestionIndex(0);
     setSelected(null);
     setChecked(false);
-    setAnswers(Array(15).fill(null));
+    setAnswers(nextAnswers);
+    pushHistory({
+      app: "obra-segura",
+      screen: "quiz",
+      topicId: nextTopic.id,
+      testNumber: nextTest,
+      questionIndex: 0,
+      selected: null,
+      checked: false,
+      answers: nextAnswers,
+    });
     setScreen("quiz");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function chooseAnswer(answer: number) {
+    setSelected(answer);
+    replaceQuizHistory({ selected: answer });
+  }
+
   function checkAnswer() {
     if (selected === null) return;
-    setAnswers((previous) => {
-      const next = [...previous];
-      next[questionIndex] = selected;
-      return next;
-    });
+    const nextAnswers = [...answers];
+    nextAnswers[questionIndex] = selected;
+    setAnswers(nextAnswers);
     setChecked(true);
+    replaceQuizHistory({ answers: nextAnswers, selected, checked: true });
   }
 
   function nextQuestion() {
     if (questionIndex < 14) {
-      setQuestionIndex((value) => value + 1);
+      const nextIndex = questionIndex + 1;
+      setQuestionIndex(nextIndex);
       setSelected(null);
       setChecked(false);
+      replaceQuizHistory({
+        questionIndex: nextIndex,
+        selected: null,
+        checked: false,
+        answers,
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -74,16 +163,30 @@ export default function QuizApp() {
     try {
       window.localStorage.setItem(progressKey, JSON.stringify(nextProgress));
     } catch {}
+    pushHistory({
+      app: "obra-segura",
+      screen: "results",
+      topicId: topic.id,
+      testNumber,
+      questionIndex,
+      selected,
+      checked,
+      answers,
+    });
     setScreen("results");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function goHome() {
+    if (screen !== "home") {
+      pushHistory({ app: "obra-segura", screen: "home" });
+    }
     setScreen("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function openStudy(topicId?: number) {
+    pushHistory({ app: "obra-segura", screen: "study" });
     setScreen("study");
     window.setTimeout(() => {
       if (topicId) {
@@ -402,7 +505,7 @@ export default function QuizApp() {
                   aria-checked={isSelected}
                   disabled={checked}
                   className={`${isSelected ? "selected" : ""} ${isCorrect ? "correct" : ""} ${isWrong ? "wrong" : ""}`}
-                  onClick={() => setSelected(index)}
+                  onClick={() => chooseAnswer(index)}
                 >
                   <span>{String.fromCharCode(65 + index)}</span><p>{option}</p><i>{isCorrect ? "✓" : isWrong ? "×" : ""}</i>
                 </button>
