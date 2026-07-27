@@ -1,0 +1,296 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { buildTest, topics, type Topic } from "./content";
+
+type Screen = "home" | "quiz" | "results";
+type SavedProgress = Record<string, { score: number; completedAt: string }>;
+const progressKey = "obra-segura-progress-v1";
+
+const Arrow = () => <span aria-hidden="true">→</span>;
+const Mark = () => <span aria-hidden="true">✓</span>;
+
+export default function QuizApp() {
+  const [screen, setScreen] = useState<Screen>("home");
+  const [topic, setTopic] = useState<Topic>(topics[0]);
+  const [testNumber, setTestNumber] = useState(1);
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [answers, setAnswers] = useState<(number | null)[]>(Array(15).fill(null));
+  const [progress, setProgress] = useState<SavedProgress>({});
+  const [hydrated, setHydrated] = useState(false);
+
+  const questions = useMemo(() => buildTest(topic, testNumber), [topic, testNumber]);
+  const current = questions[questionIndex];
+  const score = answers.reduce(
+    (total, answer, index) => total + (answer === questions[index]?.correct ? 1 : 0),
+    0,
+  );
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(progressKey);
+      if (saved) setProgress(JSON.parse(saved));
+    } catch {}
+    setHydrated(true);
+  }, []);
+
+  function startTest(nextTopic: Topic, nextTest: number) {
+    setTopic(nextTopic);
+    setTestNumber(nextTest);
+    setQuestionIndex(0);
+    setSelected(null);
+    setChecked(false);
+    setAnswers(Array(15).fill(null));
+    setScreen("quiz");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function checkAnswer() {
+    if (selected === null) return;
+    setAnswers((previous) => {
+      const next = [...previous];
+      next[questionIndex] = selected;
+      return next;
+    });
+    setChecked(true);
+  }
+
+  function nextQuestion() {
+    if (questionIndex < 14) {
+      setQuestionIndex((value) => value + 1);
+      setSelected(null);
+      setChecked(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const key = `${topic.id}-${testNumber}`;
+    const nextProgress = {
+      ...progress,
+      [key]: { score, completedAt: new Date().toISOString() },
+    };
+    setProgress(nextProgress);
+    try {
+      window.localStorage.setItem(progressKey, JSON.stringify(nextProgress));
+    } catch {}
+    setScreen("results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goHome() {
+    setScreen("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (screen === "home") {
+    return (
+      <main>
+        <section className="hero">
+          <nav className="topbar" aria-label="Navegación principal">
+            <a className="brand" href="#inicio" aria-label="Obra Segura, inicio">
+              <span className="brand-mark"><span /></span><span>OBRA SEGURA</span>
+            </a>
+            <a className="manual-pill" href="#temas">8 temas · 40 tests</a>
+          </nav>
+
+          <div className="hero-grid" id="inicio">
+            <div className="hero-copy">
+              <p className="eyebrow"><span /> ENTRENAMIENTO PRL · NIVEL BÁSICO</p>
+              <h1>Prepárate.<br /><em>Pregunta a pregunta.</em></h1>
+              <p className="hero-lede">
+                Practica el manual de Seguridad y Salud en obras de construcción
+                con 5 tests por unidad y corrección explicada.
+              </p>
+              <a className="primary-link" href="#temas">Elegir un tema <Arrow /></a>
+            </div>
+            <div className="hero-visual" aria-label="Resumen del banco de preguntas">
+              <div className="measure-line top" />
+              <div className="question-card">
+                <div className="card-meta"><span>BANCO COMPLETO</span><span>2023</span></div>
+                <strong>600</strong>
+                <p>preguntas de práctica</p>
+                <div className="bar-code" aria-hidden="true">
+                  {Array.from({ length: 18 }).map((_, index) => <i key={index} />)}
+                </div>
+              </div>
+              <div className="safety-stripe" />
+              <div className="measure-line bottom" />
+            </div>
+          </div>
+
+          <div className="hero-stats">
+            <div><strong>8</strong><span>unidades didácticas</span></div>
+            <div><strong>5</strong><span>variaciones por tema</span></div>
+            <div><strong>15</strong><span>preguntas por test</span></div>
+            <div><strong>{hydrated ? Object.keys(progress).length : "—"}<small>/40</small></strong><span>tests completados</span></div>
+          </div>
+        </section>
+
+        <section className="topics-section" id="temas">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow dark"><span /> PLAN DE ESTUDIO</p>
+              <h2>Elige tu unidad</h2>
+            </div>
+            <p>Cada test contiene 15 preguntas. Tu resultado queda guardado en este dispositivo.</p>
+          </div>
+
+          <div className="topic-list">
+            {topics.map((item) => {
+              const topicDone = Array.from({ length: 5 }).filter((_, index) => progress[`${item.id}-${index + 1}`]).length;
+              return (
+                <article className="topic-row" key={item.id}>
+                  <div className="topic-number">{String(item.id).padStart(2, "0")}</div>
+                  <div className="topic-info">
+                    <span>{item.short}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                  <div className="test-picker" aria-label={`Tests de ${item.title}`}>
+                    {Array.from({ length: 5 }).map((_, index) => {
+                      const key = `${item.id}-${index + 1}`;
+                      const result = progress[key];
+                      return (
+                        <button
+                          key={key}
+                          onClick={() => startTest(item, index + 1)}
+                          aria-label={`Empezar test ${index + 1} de ${item.title}${result ? `, resultado ${result.score} de 15` : ""}`}
+                          title={result ? `Resultado: ${result.score}/15` : `Empezar test ${index + 1}`}
+                          className={result ? "done" : ""}
+                        >
+                          {result ? <Mark /> : index + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="topic-progress">
+                    <span>{topicDone}/5</span>
+                    <div><i style={{ width: `${topicDone * 20}%` }} /></div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <footer>
+          <span>OBRA SEGURA</span>
+          <p>Contenido de práctica basado en las 8 unidades del manual aportado.</p>
+          <a href="#inicio">Volver arriba ↑</a>
+        </footer>
+      </main>
+    );
+  }
+
+  if (screen === "results") {
+    const percentage = Math.round((score / 15) * 100);
+    const message = score >= 13 ? "Dominio excelente" : score >= 10 ? "Buen trabajo" : score >= 8 ? "Vas por buen camino" : "Toca reforzar";
+    return (
+      <main className="quiz-shell">
+        <header className="quiz-header">
+          <button className="brand button-brand" onClick={goHome}>
+            <span className="brand-mark"><span /></span><span>OBRA SEGURA</span>
+          </button>
+          <span>{topic.short} · TEST {testNumber}</span>
+        </header>
+        <section className="result-wrap">
+          <div className="result-hero">
+            <p className="eyebrow"><span /> RESULTADO FINAL</p>
+            <h1>{message}</h1>
+            <div className="score-ring" style={{ "--score": `${percentage * 3.6}deg` } as React.CSSProperties}>
+              <div><strong>{score}</strong><span>/15</span></div>
+            </div>
+            <p>Has acertado el {percentage}% de las preguntas.</p>
+            <div className="result-actions">
+              <button className="primary-button" onClick={() => startTest(topic, testNumber)}>Repetir test <span>↻</span></button>
+              <button className="secondary-button" onClick={goHome}>⌂ Elegir otro test</button>
+            </div>
+          </div>
+
+          <div className="review">
+            <div className="review-heading">
+              <h2>Revisión de respuestas</h2><span>{15 - score} por repasar</span>
+            </div>
+            {questions.map((question, index) => {
+              const correct = answers[index] === question.correct;
+              return (
+                <details className={correct ? "review-item correct" : "review-item wrong"} key={question.id}>
+                  <summary>
+                    <span>{correct ? "✓" : "×"}</span>
+                    <div><small>PREGUNTA {String(index + 1).padStart(2, "0")}</small><strong>{question.concept}</strong></div>
+                    <i>⌄</i>
+                  </summary>
+                  <p>{question.explanation}</p>
+                  {!correct && <p className="your-answer">Tu respuesta: {answers[index] === null ? "Sin responder" : question.options[answers[index]!]}</p>}
+                </details>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className="quiz-shell">
+      <header className="quiz-header">
+        <button className="brand button-brand" onClick={goHome}>
+          <span className="brand-mark"><span /></span><span>OBRA SEGURA</span>
+        </button>
+        <div className="quiz-position"><span>{topic.short} · TEST {testNumber}</span><strong>{String(questionIndex + 1).padStart(2, "0")} / 15</strong></div>
+      </header>
+      <div className="progress-track" aria-label={`Pregunta ${questionIndex + 1} de 15`}><i style={{ width: `${((questionIndex + 1) / 15) * 100}%` }} /></div>
+
+      <section className="question-layout">
+        <aside className="question-side">
+          <button onClick={goHome}>← Salir del test</button>
+          <div className="unit-tag">{topic.short}</div>
+          <h2>{topic.title}</h2>
+          <p>TEST {testNumber} · 15 PREGUNTAS</p>
+          <div className="question-map" aria-label="Progreso de respuestas">
+            {questions.map((question, index) => (
+              <span key={question.id} className={index === questionIndex ? "current" : answers[index] === null ? "" : answers[index] === question.correct ? "correct" : "wrong"}>{index + 1}</span>
+            ))}
+          </div>
+        </aside>
+
+        <div className="question-main">
+          <p className="question-kicker">PREGUNTA {String(questionIndex + 1).padStart(2, "0")}</p>
+          <h1>{current.prompt}</h1>
+          <div className="options" role="radiogroup" aria-label="Opciones de respuesta">
+            {current.options.map((option, index) => {
+              const isSelected = selected === index;
+              const isCorrect = checked && index === current.correct;
+              const isWrong = checked && isSelected && index !== current.correct;
+              return (
+                <button
+                  key={option}
+                  role="radio"
+                  aria-checked={isSelected}
+                  disabled={checked}
+                  className={`${isSelected ? "selected" : ""} ${isCorrect ? "correct" : ""} ${isWrong ? "wrong" : ""}`}
+                  onClick={() => setSelected(index)}
+                >
+                  <span>{String.fromCharCode(65 + index)}</span><p>{option}</p><i>{isCorrect ? "✓" : isWrong ? "×" : ""}</i>
+                </button>
+              );
+            })}
+          </div>
+
+          {checked && (
+            <div className={`feedback ${selected === current.correct ? "correct" : "wrong"}`} role="status">
+              <strong>{selected === current.correct ? "¡Correcto!" : "Respuesta incorrecta"}</strong>
+              <p>{current.explanation}</p>
+            </div>
+          )}
+          <div className="question-actions">
+            {!checked
+              ? <button className="primary-button" disabled={selected === null} onClick={checkAnswer}>Comprobar respuesta <Arrow /></button>
+              : <button className="primary-button" onClick={nextQuestion}>{questionIndex === 14 ? "Ver resultado" : "Siguiente pregunta"} <Arrow /></button>}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
