@@ -252,6 +252,26 @@ export default function QuizApp() {
                   <h2>{item.title}</h2>
                   <p className="study-overview">{guide.overview}</p>
 
+                  <div className="study-notes">
+                    <div className="study-notes-heading">
+                      <span>APUNTES DEL TEMA</span>
+                      <p>Lectura completa</p>
+                    </div>
+                    <div className="study-note-sections">
+                      {guide.notes.map((section, sectionIndex) => (
+                        <section key={section.title}>
+                          <div className="study-note-title">
+                            <span>{String(sectionIndex + 1).padStart(2, "0")}</span>
+                            <h3>{section.title}</h3>
+                          </div>
+                          {section.paragraphs.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                        </section>
+                      ))}
+                    </div>
+                  </div>
+
                   <div className="study-grid">
                     <div>
                       <h3>Puntos clave</h3>

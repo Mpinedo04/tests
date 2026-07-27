@@ -4,6 +4,10 @@ export type Question = { id: string; prompt: string; options: string[]; correct:
 export type StudyGuide = {
   topicId: number;
   overview: string;
+  notes: {
+    title: string;
+    paragraphs: string[];
+  }[];
   keyPoints: string[];
   remember: string;
 };
@@ -222,7 +226,31 @@ export const topics: Topic[] = [
 export const studyGuides: StudyGuide[] = [
   {
     topicId: 1,
-    overview: "El trabajo puede favorecer el bienestar y el desarrollo personal, pero unas condiciones inadecuadas pueden originar riesgos y daños. La prevención consiste en anticiparse, identificar los factores de riesgo y actuar para eliminarlos o reducirlos.",
+    overview: "Esta unidad explica la relación entre trabajo y salud y presenta el vocabulario básico que se utiliza en prevención. La idea central es que trabajar no debería implicar perder salud: los daños no aparecen por casualidad, sino que suelen estar relacionados con condiciones de trabajo que pueden identificarse y mejorarse.",
+    notes: [
+      {
+        title: "Trabajo, salud y condiciones de trabajo",
+        paragraphs: [
+          "La salud no significa solamente no padecer una enfermedad. Incluye el bienestar físico, mental y social. El trabajo puede aportar ingresos, autonomía, aprendizaje y relaciones personales, pero también puede afectar negativamente cuando existen unas condiciones inadecuadas. Por eso, la prevención estudia tanto los elementos materiales de la tarea como su organización, el ambiente y la forma en que se realiza.",
+          "Se considera condición de trabajo cualquier característica que pueda influir de manera importante en la aparición de riesgos: el estado de los espacios, las máquinas y herramientas, la presencia de agentes físicos, químicos o biológicos, la carga física y mental y la organización. Cuando una de estas condiciones no está controlada y puede producir un daño, hablamos de factor de riesgo.",
+        ],
+      },
+      {
+        title: "Del factor de riesgo al daño",
+        paragraphs: [
+          "Un riesgo laboral es la posibilidad de que una persona sufra un daño derivado del trabajo. Para valorar su importancia se tiene en cuenta la probabilidad de que ocurra y la gravedad de sus consecuencias. Prevenir significa actuar antes del daño: primero se intenta eliminar el riesgo y, si no es posible, reducirlo y mantenerlo bajo control.",
+          "Los daños laborales pueden manifestarse como accidentes de trabajo, enfermedades profesionales o patologías relacionadas con la ergonomía y la organización. Un accidente produce una lesión con ocasión o por consecuencia del trabajo. La enfermedad profesional aparece por la exposición a actividades y agentes incluidos en el cuadro oficial. También deben atenderse la fatiga, las lumbalgias, el estrés u otros daños que, aunque se desarrollen de forma menos inmediata, pueden estar vinculados al trabajo.",
+          "Los incidentes y los accidentes blancos son avisos importantes. En un incidente no se producen daños personales ni materiales, mientras que en un accidente blanco sí puede haber daños materiales, pero no lesiones. Ambos muestran que existía una situación peligrosa y deben analizarse para impedir que se repitan con consecuencias más graves.",
+        ],
+      },
+      {
+        title: "Cómo actúa la prevención",
+        paragraphs: [
+          "La Seguridad en el Trabajo trata de evitar accidentes actuando sobre máquinas, instalaciones, lugares y métodos de trabajo. La Higiene Industrial identifica, evalúa y controla contaminantes físicos, químicos y biológicos. La Ergonomía adapta el trabajo a las capacidades de la persona, y la Psicosociología aplicada interviene sobre la organización, la carga mental y las relaciones laborales. La Medicina del Trabajo vigila y protege la salud en relación con los riesgos existentes.",
+          "No es lo mismo prevención que protección. La prevención intenta evitar que el riesgo exista o reducirlo en su origen. La protección limita las consecuencias cuando el riesgo no se ha podido eliminar. Además, la protección colectiva —por ejemplo, una barandilla— protege a varias personas y tiene prioridad sobre la individual. El EPI protege únicamente a quien lo lleva y se utiliza cuando las demás medidas no son suficientes.",
+        ],
+      },
+    ],
     keyPoints: [
       "Un factor de riesgo es una condición de trabajo no controlada capaz de producir un daño.",
       "Los daños laborales incluyen accidentes, enfermedades profesionales y patologías ergonómicas o psicosociales.",
@@ -234,7 +262,31 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 2,
-    overview: "El marco preventivo español se apoya principalmente en la Ley 31/1995, sus reglamentos y otras normas técnicas. La empresa debe integrar la prevención en toda su organización y garantizar una protección eficaz, mientras las personas trabajadoras deben cumplir las medidas establecidas.",
+    overview: "La prevención no depende únicamente de la buena voluntad: está organizada por un conjunto de normas que reconoce derechos, asigna obligaciones y establece cómo debe gestionarse la seguridad. La empresa tiene el deber principal de protección, mientras que las personas trabajadoras deben participar y utilizar correctamente las medidas previstas.",
+    notes: [
+      {
+        title: "Normas y principios preventivos",
+        paragraphs: [
+          "La norma básica es la Ley 31/1995 de Prevención de Riesgos Laborales. Se desarrolla mediante reglamentos, entre ellos el Real Decreto 39/1997, que regula los servicios de prevención. En construcción tiene especial importancia el Real Decreto 1627/1997, que fija disposiciones mínimas de seguridad y salud en las obras. Estas normas se complementan con otras disposiciones sobre equipos, lugares, señalización o agentes concretos.",
+          "La acción preventiva sigue un orden lógico: evitar los riesgos, evaluar los que no puedan evitarse, combatirlos en su origen y adaptar el trabajo a la persona. También deben tenerse en cuenta la evolución de la técnica, la sustitución de lo peligroso y la planificación conjunta de medidas técnicas, organizativas y humanas. Siempre se antepone la protección colectiva a la individual.",
+        ],
+      },
+      {
+        title: "Derechos, deberes y organización",
+        paragraphs: [
+          "Toda persona trabajadora tiene derecho a una protección eficaz. Este derecho se corresponde con el deber empresarial de integrar la prevención, evaluar los riesgos, planificar las medidas y proporcionar equipos adecuados. La empresa también debe informar sobre los riesgos y emergencias, impartir formación teórica y práctica suficiente y específica del puesto, consultar a la plantilla y organizar la vigilancia de la salud respetando la intimidad.",
+          "La persona trabajadora debe usar correctamente máquinas, herramientas, sustancias y equipos de protección; no debe inutilizar dispositivos de seguridad y ha de informar de inmediato sobre cualquier situación peligrosa. Ante un riesgo grave e inminente puede interrumpirse la actividad y abandonar el lugar si es necesario. La prevención funciona, por tanto, como una responsabilidad organizada en la que cada parte conoce y cumple su función.",
+          "El plan de prevención integra la actividad preventiva en la gestión general de la empresa. Describe responsabilidades, procedimientos, recursos y modalidad organizativa. Sus instrumentos esenciales son la evaluación de riesgos, que determina qué puede causar daño y con qué importancia, y la planificación preventiva, que concreta medidas, responsables, plazos y recursos.",
+        ],
+      },
+      {
+        title: "Agentes y coordinación en construcción",
+        paragraphs: [
+          "En una obra intervienen varias figuras. El promotor encarga y financia la obra; el proyectista elabora el proyecto; el contratista asume ante el promotor la ejecución total o parcial; y el subcontratista realiza una parte por encargo del contratista. También pueden participar trabajadores autónomos. Cada agente conserva sus obligaciones y debe colaborar con los demás.",
+          "La concurrencia de empresas crea interferencias: una actividad puede generar riesgos para trabajadores de otra. Por eso se exige coordinación de actividades empresariales, intercambio de información y aplicación coherente de medidas. Algunos trabajos —como los que presentan riesgo grave de caída, sepultamiento, alta tensión, explosivos o túneles— requieren una atención preventiva especialmente rigurosa.",
+        ],
+      },
+    ],
     keyPoints: [
       "La prioridad de la acción preventiva es evitar los riesgos; los que no puedan evitarse deben evaluarse.",
       "El plan de prevención integra responsabilidades, procesos, procedimientos, modalidad preventiva y recursos.",
@@ -246,7 +298,32 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 3,
-    overview: "Esta unidad estudia los riesgos derivados de las condiciones materiales de la obra: lugares de trabajo, orden y limpieza, equipos, maquinaria, herramientas, instalaciones eléctricas y almacenamiento de combustibles.",
+    overview: "Esta unidad se centra en los riesgos más visibles de una obra: caídas, golpes, atrapamientos, circulación de maquinaria, electricidad e incendios. La mayoría se controla combinando un lugar de trabajo ordenado, protecciones colectivas, equipos en buen estado y procedimientos de uso seguros.",
+    notes: [
+      {
+        title: "Lugares de trabajo, caídas y orden",
+        paragraphs: [
+          "Las zonas de trabajo y de paso deben mantenerse estables, iluminadas, accesibles y libres de obstáculos. Los materiales se acopian en lugares previstos sin invadir circulaciones ni salidas. El orden y la limpieza no son cuestiones estéticas: evitan tropiezos, caídas, golpes, pinchazos y dificultades durante una evacuación.",
+          "Los huecos y desniveles se protegen preferentemente mediante sistemas colectivos, como barandillas resistentes o redes. El rodapié evita que herramientas y materiales caigan desde un nivel superior, y las marquesinas protegen las zonas inferiores frente a la caída de objetos. En zanjas y pozos debe evitarse el derrumbamiento de paredes mediante taludes, entibaciones u otros sistemas adecuados; los apeos sostienen provisionalmente elementos estructurales cuando es necesario.",
+        ],
+      },
+      {
+        title: "Máquinas, herramientas y elevación",
+        paragraphs: [
+          "Un equipo de trabajo es cualquier máquina, aparato, instrumento o instalación utilizado durante la actividad. Debe ser adecuado para la tarea, mantenerse en buenas condiciones y emplearse conforme a las instrucciones del fabricante. Los resguardos y dispositivos de seguridad deben permanecer colocados. Si aparece un defecto que compromete la seguridad, el equipo se retira del uso hasta su reparación o sustitución.",
+          "Solo el personal formado y autorizado debe manejar los equipos que lo requieran. En los trabajos de elevación no se supera la carga máxima del equipo ni la de sus accesorios, y nadie debe permanecer bajo una carga suspendida. Cuando el operador no tenga visibilidad suficiente, una persona señalista guía la maniobra mediante instrucciones claras.",
+          "La maquinaria móvil necesita un terreno firme y estable; cuando proceda se utilizan calzos o plataformas de apoyo. Al finalizar, se estaciona en la zona prevista, se detiene el motor, se aplica el freno y se apoyan los implementos en el suelo. Las áreas de operación se delimitan para impedir la entrada de peatones.",
+        ],
+      },
+      {
+        title: "Circulación, electricidad e incendio",
+        paragraphs: [
+          "El plan de circulación organiza recorridos, cruces, accesos y zonas de carga. Siempre que sea posible se separan físicamente las rutas peatonales de las de vehículos y maquinaria. La señalización, la iluminación, la velocidad adecuada y la presencia de señalistas en maniobras complejas completan la protección.",
+          "El contacto eléctrico directo se produce al tocar una parte activa que normalmente tiene tensión. El indirecto ocurre al tocar una masa que se ha puesto accidentalmente en tensión por un fallo. Las instalaciones, cuadros, cables, tomas y protecciones deben revisarse; las reparaciones corresponden a personal competente y nunca se improvisan conexiones.",
+          "Los combustibles y productos inflamables se almacenan en zonas específicas, ventiladas y señalizadas, alejadas de fuentes de calor o ignición. Deben existir medios de extinción apropiados y control de derrames. Cuando pueda formarse una atmósfera explosiva es necesaria una evaluación específica y equipos compatibles con ese riesgo.",
+        ],
+      },
+    ],
     keyPoints: [
       "Los desniveles requieren protecciones colectivas como barandillas o redes; la caída de objetos se controla con rodapiés y marquesinas.",
       "Las zonas de paso deben permanecer acondicionadas, despejadas y separadas de acopios y equipos.",
@@ -259,7 +336,32 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 4,
-    overview: "Los riesgos ambientales proceden de agentes físicos, químicos y biológicos. También influyen la carga física y mental, las posturas, la manipulación de cargas y la forma en que se organiza y se desarrolla socialmente el trabajo.",
+    overview: "No todos los riesgos se ven de inmediato. El ruido, el polvo, las vibraciones, las posturas forzadas o una organización deficiente pueden dañar la salud tras una exposición repetida. Esta unidad reúne los riesgos ambientales, ergonómicos y psicosociales y explica cómo controlarlos desde su origen.",
+    notes: [
+      {
+        title: "Agentes físicos, químicos y biológicos",
+        paragraphs: [
+          "Los agentes físicos son formas de energía presentes en el trabajo, como el ruido, las vibraciones, las radiaciones o las temperaturas extremas. El ruido puede producir pérdida auditiva y otros efectos; las vibraciones pueden transmitirse al sistema mano-brazo o al cuerpo entero; y el calor o el frío intensos pueden provocar estrés térmico. Se actúa reduciendo la emisión, aislando la fuente, manteniendo el equipo y limitando el tiempo de exposición.",
+          "Los agentes químicos pueden presentarse como polvo, humo, gas, vapor o líquido. La vía respiratoria es una entrada especialmente importante. En construcción destacan la sílice cristalina respirable, generada al cortar o perforar hormigón, piedra o ladrillo, y el amianto en materiales antiguos. Debe evitarse generar polvo mediante métodos húmedos o extracción localizada. La información de la etiqueta y la ficha de datos de seguridad indica peligros, almacenamiento, manipulación y protección.",
+          "Los agentes biológicos incluyen bacterias, hongos, virus y otros microorganismos. Pueden aparecer en aguas residuales, tierras, residuos o lugares contaminados. La prevención combina higiene, limpieza, control del foco, métodos de trabajo seguros y, cuando corresponda, vigilancia de la salud o vacunación.",
+        ],
+      },
+      {
+        title: "Carga física y ergonomía",
+        paragraphs: [
+          "La manipulación manual de cargas comprende levantar, empujar, arrastrar, transportar o sujetar objetos. Antes de hacerlo debe comprobarse si puede evitarse mediante una ayuda mecánica, como una carretilla, transpaleta o elevador. También influyen el peso, el agarre, la distancia al cuerpo, la altura, la frecuencia y el espacio disponible.",
+          "Para levantar una carga se adopta una posición estable, se separan los pies, se flexionan las rodillas y se mantiene la espalda lo más recta posible. La carga se acerca al cuerpo y se eleva con la fuerza de las piernas. Los giros se realizan moviendo los pies, no retorciendo la cintura. Si el objeto es voluminoso o pesado, se pide ayuda.",
+          "Las posturas forzadas y los movimientos repetitivos sobrecargan músculos, tendones y articulaciones. La altura de trabajo, el alcance, las herramientas y la duración de la tarea deben adaptarse a la persona. Alternar operaciones, introducir pausas y usar herramientas adecuadas ayuda a reducir la fatiga.",
+        ],
+      },
+      {
+        title: "Carga mental y riesgos psicosociales",
+        paragraphs: [
+          "La carga mental depende de la atención exigida, el ritmo, la cantidad y dificultad de la información y el tiempo disponible. Si las demandas superan de forma continuada los recursos de la persona pueden aparecer fatiga, errores y estrés. El burnout es una consecuencia del estrés laboral crónico y se relaciona con agotamiento, pérdida de motivación y distanciamiento del trabajo.",
+          "Los riesgos psicosociales no se resuelven pidiendo a la persona que aguante más. Debe revisarse la organización: cargas y ritmos realistas, funciones claras, autonomía suficiente, comunicación, participación y apoyo. También son necesarios procedimientos para prevenir la violencia o el acoso y resolver conflictos de forma temprana.",
+        ],
+      },
+    ],
     keyPoints: [
       "Frente a ruido, vibraciones, radiaciones o temperaturas extremas se actúa sobre la fuente, se limita la exposición y se mantiene el equipo.",
       "Los agentes químicos deben sustituirse cuando sea posible, almacenarse según su compatibilidad y manipularse siguiendo la ficha de seguridad.",
@@ -272,7 +374,31 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 5,
-    overview: "La evaluación de riesgos permite valorar la importancia de los riesgos no evitados y decidir las medidas necesarias. La unidad también aborda protecciones, señalización, emergencias, evacuación y vigilancia de la salud.",
+    overview: "Esta unidad enseña a pasar de la observación a la acción: identificar un peligro, valorar el riesgo y decidir qué medida corresponde. También reúne recursos que ayudan a controlar situaciones normales y de emergencia, como las protecciones, la señalización, la evacuación y la vigilancia de la salud.",
+    notes: [
+      {
+        title: "Evaluación elemental de riesgos",
+        paragraphs: [
+          "La evaluación de riesgos es el proceso dirigido a estimar la magnitud de aquellos riesgos que no se han podido evitar. Su finalidad no es producir un documento sin más, sino obtener la información necesaria para decidir medidas y prioridades. La valoración combina la probabilidad de que ocurra el daño con la severidad de sus posibles consecuencias.",
+          "El personal con funciones de nivel básico puede realizar evaluaciones elementales cuando la apreciación es directa y no se necesitan mediciones, cálculos, ensayos o interpretaciones complejas. La secuencia consiste en observar la tarea, identificar peligros, comprobar si los riesgos están controlados y proponer medidas sencillas. Si existe duda, el riesgo es importante o hace falta una evaluación especializada, se comunica a personal cualificado.",
+        ],
+      },
+      {
+        title: "Protección y señalización",
+        paragraphs: [
+          "Las medidas deben seguir una jerarquía: eliminar el riesgo, controlarlo en el origen, utilizar protección colectiva y recurrir al EPI para el riesgo residual. Un EPI tiene que ser adecuado al riesgo, compatible con otros equipos, ajustarse a la persona y utilizarse y mantenerse según sus instrucciones. Entregar un casco o un arnés no sustituye una protección colectiva que sea técnicamente posible.",
+          "La señalización llama la atención, informa u orienta, pero tampoco elimina el riesgo. Las señales de advertencia son triangulares y amarillas; las de prohibición son redondas, blancas y rojas; y las de obligación, redondas y azules. Las señales verdes indican salvamento o socorro y las rojas localizan medios contra incendios. En maniobras también pueden emplearse señales gestuales normalizadas.",
+        ],
+      },
+      {
+        title: "Emergencias, espacios confinados y salud",
+        paragraphs: [
+          "La empresa debe prever posibles emergencias, medios de alarma, primeros auxilios, lucha contra incendios y evacuación. Un conato puede dominarse rápidamente con los medios de la zona; una emergencia de mayor alcance exige más recursos y puede requerir evacuación. Evacuar significa salir de forma ordenada por rutas previstas hasta un lugar seguro y seguir las instrucciones del personal responsable.",
+          "Un espacio confinado tiene accesos limitados, ventilación desfavorable y posibilidad de atmósferas peligrosas, y no está diseñado para una ocupación continua. No se entra sin procedimiento, autorización, evaluación atmosférica, ventilación, vigilancia exterior y medios de rescate adecuados. Una intervención improvisada puede convertir también a quien intenta ayudar en víctima.",
+          "La vigilancia de la salud comprueba cómo influyen las condiciones laborales en las personas y ayuda a detectar daños tempranos. Los reconocimientos son, con carácter general, voluntarios, salvo los supuestos establecidos legalmente. Los datos médicos son confidenciales: la empresa recibe únicamente las conclusiones necesarias sobre aptitud y medidas preventivas.",
+        ],
+      },
+    ],
     keyPoints: [
       "El nivel básico puede realizar evaluaciones elementales por apreciación directa, sin cálculos, ensayos ni análisis complejos.",
       "La secuencia elemental es identificar el riesgo, comprobar si está controlado y establecer medidas sencillas cuando proceda.",
@@ -285,7 +411,31 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 6,
-    overview: "La prevención en obra se gestiona mediante documentos, responsabilidades, coordinación y control diario. Cada agente del proceso constructivo tiene obligaciones específicas y debe quedar constancia del cumplimiento preventivo.",
+    overview: "La seguridad de una obra necesita organización y seguimiento, no solo medidas aisladas. Los documentos preventivos deben adaptarse a la ejecución real, los agentes han de coordinarse y los riesgos deben revisarse cada día. Investigar sucesos e incidencias permite corregir fallos antes de que vuelvan a repetirse.",
+    notes: [
+      {
+        title: "Documentos preventivos de la obra",
+        paragraphs: [
+          "En las obras con proyecto, el promotor hace que se elabore el estudio o estudio básico de seguridad y salud que corresponda. A partir de él, cada contratista prepara su plan de seguridad y salud, donde analiza, desarrolla y complementa las previsiones según su sistema real de ejecución. El plan debe estar aprobado antes del comienzo de los trabajos y mantenerse actualizado cuando cambian procedimientos o condiciones.",
+          "En una obra sin proyecto no existe estudio ni plan de seguridad y salud en ese mismo sentido. La prevención se organiza mediante la evaluación de riesgos y la planificación preventiva de las empresas intervinientes, junto con la coordinación necesaria. En ambos casos, el documento tiene que reflejar la realidad de la obra; no basta con conservar un modelo genérico.",
+        ],
+      },
+      {
+        title: "Responsabilidades, recursos y control",
+        paragraphs: [
+          "El promotor realiza las designaciones y encargos que le corresponden. La dirección facultativa dirige y controla técnicamente la ejecución, y el coordinador de seguridad y salud coordina la aplicación de los principios preventivos cuando su presencia es obligatoria. Contratistas, subcontratistas y autónomos deben aplicar las medidas que les afecten y cooperar entre sí.",
+          "La presencia de un recurso preventivo se exige en determinadas actividades o cuando concurren condiciones que agravan el riesgo. Su tarea es vigilar el cumplimiento de las medidas previstas y debe permanecer mientras dure la actividad. Necesita como mínimo formación de nivel básico, además del conocimiento, cualificación y experiencia adecuados; su presencia no elimina la responsabilidad del resto de la organización.",
+          "Contratistas y subcontratistas deben cumplir los requisitos de acreditación e inscripción en el Registro de Empresas Acreditadas. El contratista comunica la apertura del centro antes de iniciar los trabajos y, cuando existe subcontratación, mantiene en obra el libro correspondiente con su registro cronológico. Este libro debe conservarse durante cinco años después de finalizar su participación.",
+        ],
+      },
+      {
+        title: "Investigación y prevención diaria",
+        paragraphs: [
+          "Investigar un accidente no consiste en buscar culpables, sino en reconstruir hechos, identificar causas inmediatas y de fondo y establecer medidas correctoras. Deben recogerse datos pronto, observar el lugar y escuchar testimonios basados en hechos. También conviene investigar incidentes y accidentes blancos, porque ofrecen información preventiva sin que haya sido necesario sufrir una lesión.",
+          "La prevención cotidiana se apoya en rutinas sencillas: protegerse uno mismo, comprobar que los compañeros estén protegidos, observar el tajo antes de empezar y comunicar los riesgos detectados al mando. Si una condición no puede corregirse de inmediato, debe controlarse o señalizarse y evitar que la tarea continúe de forma insegura.",
+        ],
+      },
+    ],
     keyPoints: [
       "En obras con proyecto, el promotor hace elaborar el estudio de seguridad y cada contratista prepara su plan de seguridad y salud.",
       "En obras sin proyecto se aplican la evaluación de riesgos y la planificación preventiva de las empresas intervinientes.",
@@ -298,7 +448,31 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 7,
-    overview: "La participación de las personas trabajadoras se canaliza mediante sus representantes. Los delegados de prevención y el Comité de Seguridad y Salud son las figuras especializadas, apoyadas por organismos públicos y entidades del sector.",
+    overview: "La prevención también es participación. Las personas trabajadoras conocen de primera mano las tareas y sus dificultades, por lo que deben ser informadas, consultadas y representadas. Junto a los órganos internos de la empresa existen organismos públicos y entidades del sector que asesoran, vigilan y promueven la mejora preventiva.",
+    notes: [
+      {
+        title: "Delegados y participación de la plantilla",
+        paragraphs: [
+          "Los delegados de prevención son representantes de las personas trabajadoras con funciones específicas en seguridad y salud. Su número depende del tamaño de la plantilla. Colaboran con la dirección, promueven la cooperación, son consultados sobre decisiones preventivas y vigilan el cumplimiento de la normativa.",
+          "Para desarrollar sus funciones pueden acceder a información y documentación preventiva con los límites de confidencialidad correspondientes, visitar los lugares de trabajo y acompañar a técnicos o a la Inspección en determinadas actuaciones. La consulta debe realizarse antes de adoptar decisiones que puedan tener efectos importantes sobre la seguridad y la salud.",
+        ],
+      },
+      {
+        title: "Comité de Seguridad y Salud",
+        paragraphs: [
+          "El Comité de Seguridad y Salud es el órgano paritario y colegiado de consulta periódica en materia preventiva. Es paritario porque está formado por el mismo número de delegados de prevención y representantes de la empresa. Permite estudiar la situación preventiva, debatir problemas y participar en la elaboración, puesta en práctica y evaluación de planes y programas.",
+          "No sustituye las obligaciones empresariales ni el trabajo técnico del servicio de prevención. Su valor está en crear un espacio estable de cooperación, análisis y seguimiento. En empresas o centros con seis o más personas trabajadoras, la participación preventiva se canaliza a través de la representación existente.",
+        ],
+      },
+      {
+        title: "Organismos y entidades de apoyo",
+        paragraphs: [
+          "La Inspección de Trabajo y Seguridad Social vigila el cumplimiento de la normativa y puede requerir correcciones o proponer responsabilidades. El Instituto Nacional de Seguridad y Salud en el Trabajo es el órgano científico-técnico estatal especializado. La Comisión Nacional de Seguridad y Salud permite la participación institucional, y los organismos autonómicos desarrollan funciones técnicas en sus territorios.",
+          "También intervienen autoridades sanitarias y órganos de seguridad industrial dentro de sus competencias. Las mutuas colaboradoras participan en la gestión de determinadas prestaciones de la Seguridad Social y desarrollan actividades previstas legalmente.",
+          "En el sector destaca la Fundación Laboral de la Construcción, entidad paritaria y sin ánimo de lucro creada por el convenio colectivo. Sus objetivos incluyen fomentar la formación profesional, la seguridad y salud y la mejora del empleo. Entre sus actuaciones se encuentra la Tarjeta Profesional de la Construcción.",
+        ],
+      },
+    ],
     keyPoints: [
       "El número de delegados de prevención depende del tamaño de la plantilla.",
       "El Comité de Seguridad y Salud es un órgano paritario y colegiado de consulta periódica.",
@@ -310,7 +484,32 @@ export const studyGuides: StudyGuide[] = [
   },
   {
     topicId: 8,
-    overview: "Los primeros auxilios son actuaciones de emergencia realizadas en el lugar del accidente para estabilizar a la persona y evitar que sus lesiones se agraven hasta que llegue la asistencia especializada.",
+    overview: "Los primeros auxilios son la atención inmediata que se presta hasta la llegada de asistencia especializada. Su objetivo es conservar la vida, evitar que las lesiones empeoren y facilitar la recuperación. Para ayudar con seguridad hay que mantener la calma, respetar un orden y no realizar maniobras que no se conocen.",
+    notes: [
+      {
+        title: "Organización y conducta PAS",
+        paragraphs: [
+          "La empresa debe prever los primeros auxilios según el tamaño de la obra, los riesgos existentes y la facilidad de acceso de los servicios externos. Debe designar personal, proporcionar formación, disponer de material y coordinarse con emergencias para conseguir una respuesta rápida. La información sobre teléfonos, accesos y puntos de encuentro debe estar disponible.",
+          "Ante un accidente se aplica siempre la conducta PAS. Proteger significa asegurar la zona para impedir nuevos daños a la víctima, a quien auxilia y a terceras personas. Activar o Avisar consiste en llamar a emergencias y explicar con claridad el lugar, lo ocurrido, el número y estado aparente de las víctimas y los riesgos presentes. Solo después se pasa a Socorrer, actuando según la prioridad y los conocimientos disponibles.",
+        ],
+      },
+      {
+        title: "Valoración y actuación inicial",
+        paragraphs: [
+          "La evaluación primaria busca amenazas inmediatas para la vida. Se comprueba si la persona responde y si respira normalmente. Si está inconsciente pero respira, se vigila y, cuando no exista una contraindicación, se coloca en posición lateral de seguridad. Si no responde y no respira con normalidad, se activa el sistema de emergencias y se inicia la reanimación cardiopulmonar.",
+          "La RCP se basa en compresiones torácicas y, si quien auxilia sabe y puede realizarlas, ventilaciones. Un desfibrilador externo automático se utiliza siguiendo sus instrucciones cuando está disponible. La asistencia se mantiene hasta que llegue ayuda, la víctima recupere signos de vida o resulte imposible continuar.",
+          "Después de asegurar las funciones vitales se realiza la evaluación secundaria, buscando lesiones de manera ordenada. Una hemorragia externa se controla inicialmente con presión directa y material limpio. Una fractura sospechada se inmoviliza en la posición encontrada. Las quemaduras térmicas se enfrían con agua corriente fresca o templada, sin pomadas ni retirada de ropa adherida. Un objeto clavado no se extrae: se estabiliza y se solicita ayuda.",
+        ],
+      },
+      {
+        title: "Traslado, botiquín y medios",
+        paragraphs: [
+          "No se mueve a una persona accidentada sin necesidad, especialmente si puede existir una lesión de columna. El traslado es la última etapa de la asistencia y debe realizarse con medios y personal adecuados. Solo una situación de peligro inmediato puede justificar apartar a la víctima antes de la llegada de ayuda.",
+          "Toda obra debe disponer, como mínimo, de un botiquín con material de cura, instrumental y elementos auxiliares apropiados, accesible y revisado. Debe reponerse lo utilizado y comprobarse la caducidad. Cuando la obra supera 50 trabajadores se exige un local de primeros auxilios; también puede ser necesario con una plantilla menor si lo aconsejan el tipo de actividad o la distancia a la asistencia.",
+          "La respuesta se integra en el plan de emergencia. Una emergencia general puede requerir todos los medios internos, ayuda exterior y la evacuación total. Por ello, además de saber socorrer, es esencial conocer la alarma, las rutas de salida y el punto de reunión.",
+        ],
+      },
+    ],
     keyPoints: [
       "La empresa debe designar personal, proporcionar formación y material y coordinarse con los servicios externos.",
       "La conducta PAS se sigue siempre en este orden: Proteger, Activar o Avisar y Socorrer.",
